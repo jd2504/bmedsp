@@ -1,4 +1,4 @@
-def est_ma_filter(sig_in, sig_out, Q):
+def ma_filt(sig_in, sig_out, Q):
     from scipy.linalg import toeplitz
     x = sig_in
     y = sig_out
@@ -45,3 +45,29 @@ def gaborfir(fc, fs, Q):
 
     b = term1 * term2 * term3
     return b
+
+
+def lpc(x, p):
+    n = len(x)
+    r = np.correlate(x, x, mode='full')
+    r = r / n
+
+    mid = len(r) // 2
+    # lags 0:P
+    r_lags = r[mid:mid+p+1]
+
+    # Yule-Walker r*a_coeffs = -r_rhs
+    # r: toeplitz r[0]...r[p-1]
+    # r_rhs: r[1]...r[p]
+
+    toeplitz_col = r_lags[:-1] # 0:p-1
+    rhs = -r_lags[1:] # 1:p
+
+    a_coeffs = solve_toeplitz((toeplitz_col, toeplitz_col), rhs)
+    a = np.concatenate(([1], a_coeffs))
+
+    # g = r(0) + sum(a_k * r(k)) for k=1 to p
+    # dot prod of full coeffs vector and rxx
+    g = np.dot(a, r_lags)
+
+    return a, np.abs(g)
