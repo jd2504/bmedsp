@@ -7,14 +7,14 @@ except FileNotFoundError:
     long_description = "A collection of Python scripts and utilities for BME Digital Signal Processing (2025)."
 
 setuptools.setup(
-    name="bme-dsp",
+    name="bmedsp",
     version="0.0.1",
     author="joel deerwester",
     author_email="jdeerwester@gradcenter.cuny.edu",
     description="Various Python tools and functions for biomedical signal processing.",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/jd2504/bme-dsp",
+    url="https://github.com/jd2504/bmedsp",
     packages=setuptools.find_packages(),
     classifiers=[
         "Programming Language :: Python :: 3",
