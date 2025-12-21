@@ -58,7 +58,7 @@ def lpc(x, p):
     from scipy.linalg import solve_toeplitz
     import scipy.signal as signal
     
-    x = np.array(x)
+    x = np.array(x).flatten()
     n = len(x)
     r = np.correlate(x, x, mode='full')
     r = r / n
