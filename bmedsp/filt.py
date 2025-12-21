@@ -56,15 +56,13 @@ def lpc(x, p):
     """
     import numpy as np
     from scipy.linalg import solve_toeplitz
-    import scipy.signal as signal
     
     x = np.array(x).flatten()
     n = len(x)
-    r = np.correlate(x, x, mode='full')
-    r = r / n
+    r = np.correlate(x, x, mode='full')/n
     
     mid = len(r) // 2
-    r_lags = r[mid : mid + p + 1]
+    r_lags = r[mid:mid+p+1]
     
     # Yule-Walker r*a_coeffs = -r_rhs
     # r: toeplitz r[0]...r[p-1]
@@ -73,11 +71,7 @@ def lpc(x, p):
     rhs = -r_lags[1:]
     
     # Levinson recursion
-    try:
-        a_coeffs = solve_toeplitz((toeplitz_col, toeplitz_col), rhs)
-    except np.linalg.LinAlgError:
-        return np.concatenate(([1], np.zeros(p))), 0.0
-
+    a_coeffs = solve_toeplitz((toeplitz_col, toeplitz_col), rhs)
     a = np.concatenate(([1], a_coeffs))
     g = np.dot(a, r_lags) # prediction error variance g = r(0) + sum(a_k * r(k)) for k=1 to p
     
