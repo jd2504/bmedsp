@@ -32,3 +32,17 @@ print(x.shape)
 - `ma_filt()` - simple moving average
 - `gaborfir()` - Gabor FIR linear filter
 - `lpc()` - Levinson recursion based linear prediction filter coefficients estimation
+
+E.g. LPC estimation on white noise
+
+```
+N = 50000
+seed(42)
+noise = randn(N)
+
+ar_coeffs = np.array([1.0, 1/2, 1/3, 1/4])
+x = signal.lfilter([1], ar_coeffs, noise)
+x = x[-4096:].flatten()
+
+a, g = lpc(x, 3)
+```
