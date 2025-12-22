@@ -24,3 +24,11 @@ Grab and inspect data
 x = x['x']
 print(x.shape)
 ```
+
+## Signal processing
+
+### Various filters
+
+- `ma_filt()` - simple moving average
+- `gaborfir()` - Gabor FIR linear filter
+- `lpc()` - Levinson recursion based linear prediction filter coefficients estimation
