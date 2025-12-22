@@ -15,6 +15,20 @@ def ma_filt(sig_in, sig_out, Q):
     return b_hat
 
 
+def freqz_fir(coefficients, f, fs):
+    """
+    an inefficient implementation of scipy freqz
+    (DTFT for a single frequency f) for FIR filter coefficients
+    """
+    w = f/fs * 2 * np.pi
+    h = 0
+    i = 0
+    for x in coefficients:
+        h += x * np.e**(-i * 1j * w)
+        i += 1
+    return h
+
+
 def gaborfir(fc, fs, Q):
     """
     fc: center freq in Hz
